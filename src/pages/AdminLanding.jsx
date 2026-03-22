@@ -4,6 +4,8 @@ import { FaBox, FaShippingFast, FaCheckCircle } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const AdminLanding = () => {
@@ -16,7 +18,7 @@ const AdminLanding = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const response = await fetch('http://localhost:4000/getAllOrders', {
+        const response = await fetch(`${BASE_URL}/getAllOrders`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -85,7 +87,7 @@ const AdminLanding = () => {
 
   const updateOrderStatus = async (orderId, status) => {
     try {
-      const response = await fetch('http://localhost:4000/approveOrder', {
+      const response = await fetch(`${BASE_URL}/approveOrder`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

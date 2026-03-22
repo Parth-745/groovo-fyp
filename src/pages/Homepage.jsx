@@ -6,6 +6,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/autoplay";
 import { Autoplay } from "swiper/modules";
+
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const Homepage = () => {
   // Get user and logout function from context
   const { user, logout, setcart, cart } = useContext(FirebaseContext);
@@ -22,7 +25,7 @@ const Homepage = () => {
 
       const [response] = await toast.promise(
         Promise.all([
-          fetch("http://localhost:4000/addtoCart", {
+          fetch(`${BASE_URL}/addtoCart`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -57,7 +60,7 @@ const Homepage = () => {
 
   async function fetchProducts() {
     try {
-      const response = await fetch("http://localhost:4000/getAllProducts", {
+      const response = await fetch(`${BASE_URL}/getAllProducts`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",

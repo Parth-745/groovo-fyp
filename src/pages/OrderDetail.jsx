@@ -7,6 +7,9 @@ import Footer from '../components/Footer';
 import { FaBox, FaShippingFast, FaCheckCircle, FaTimesCircle, FaChevronLeft } from 'react-icons/fa';
 import { toast } from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const OrderDetail = () => {
   const { orderId } = useParams();
   const navigate = useNavigate();
@@ -19,7 +22,7 @@ const OrderDetail = () => {
     const fetchOrder = async () => {
       try {
         const token = await user.getIdToken();
-        const response = await fetch(`http://localhost:4000/getOrderById/${orderId}`, {
+        const response = await fetch(`${BASE_URL}/getOrderById/${orderId}`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -54,7 +57,7 @@ const cancelOrder = async () => {
     try {
       setCancelling(true);
       const token = await user.getIdToken();
-      const response = await fetch(`http://localhost:4000/cancelOrder`, {
+      const response = await fetch(`${BASE_URL}/cancelOrder`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

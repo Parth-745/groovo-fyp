@@ -4,6 +4,9 @@ import { FirebaseContext } from "../context/FirebaseContext";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const ShowProducts = ({ visibleProducts }) => {
     const { user, setcart, setweeklycart } = useContext(FirebaseContext);
     const navigate = useNavigate();
@@ -26,7 +29,7 @@ const ShowProducts = ({ visibleProducts }) => {
 
             try {
                 const token = await user.getIdToken();
-                const response = await fetch("http://localhost:4000/fetchUserData", {
+                const response = await fetch(`${BASE_URL}/fetchUserData`, {
                     method: "GET",
                     headers: {
                         "Content-Type": "application/json",
@@ -77,7 +80,7 @@ const ShowProducts = ({ visibleProducts }) => {
 
             const [response] = await toast.promise(
                 Promise.all([
-                    fetch('http://localhost:4000/addtoCart', {
+                    fetch(`${BASE_URL}/addtoCart`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

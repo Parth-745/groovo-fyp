@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import DeliveryAgentNavbar from '../components/DeliveryAgentNavbar';
 import toast from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const DeliveryAgentSettings = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -27,7 +30,7 @@ const DeliveryAgentSettings = () => {
           return;
         }
 
-        const response = await fetch('http://localhost:4000/deliveryAgentData', {
+        const response = await fetch(`${BASE_URL}/deliveryAgentData`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -73,7 +76,7 @@ const DeliveryAgentSettings = () => {
 
     try {
       const token = localStorage.getItem('deliveryAgentToken');
-      const response = await fetch('http://localhost:4000/updateDeliveryAgentDetails', {
+      const response = await fetch(`${BASE_URL}/updateDeliveryAgentDetails`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

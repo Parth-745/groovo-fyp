@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { FiX, FiClock } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const OTPVerificationModal = ({ isOpen, orderId, onClose, onVerifySuccess }) => {
   const [otp, setOtp] = useState('');
   const [timeLeft, setTimeLeft] = useState(180); // 3 minutes in seconds
@@ -44,7 +46,7 @@ const OTPVerificationModal = ({ isOpen, orderId, onClose, onVerifySuccess }) => 
     setVerifying(true);
     try {
       const token = localStorage.getItem('deliveryAgentToken');
-      const response = await fetch('http://localhost:4000/verifyDeliveryOTP', {
+      const response = await fetch(`${BASE_URL}/verifyDeliveryOTP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

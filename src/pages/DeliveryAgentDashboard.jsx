@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import DeliveryAgentNavbar from '../components/DeliveryAgentNavbar';
 import toast from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const DeliveryAgentDashboard = () => {
   const navigate = useNavigate();
   const [agentData, setAgentData] = useState(null);
@@ -20,7 +22,7 @@ const DeliveryAgentDashboard = () => {
     // Fetch delivery agent data
     const fetchAgentData = async () => {
       try {
-        const response = await fetch('http://localhost:4000/deliveryAgentData', {
+        const response = await fetch(`${BASE_URL}/deliveryAgentData`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',

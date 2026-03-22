@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { FiLock, FiMail } from 'react-icons/fi';
 import { toast } from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const DeliveryAgentLogin = () => {
   const [formData, setFormData] = useState({
     email: '',
@@ -30,7 +33,7 @@ const DeliveryAgentLogin = () => {
     }
 
     try {
-      const response = await fetch('http://localhost:4000/deliveryAgentLogin', {
+      const response = await fetch(`${BASE_URL}/deliveryAgentLogin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

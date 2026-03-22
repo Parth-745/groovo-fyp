@@ -3,6 +3,8 @@ import { FirebaseContext } from '../context/FirebaseContext';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const ProfileSettings = () => {
   const { user } = useContext(FirebaseContext);
   const navigate = useNavigate();
@@ -22,7 +24,7 @@ const ProfileSettings = () => {
     const fetchUserData = async () =>{
       const token = await user.getIdToken();
       try {
-        const response = await fetch('http://localhost:4000/fetchUserData', {
+        const response = await fetch(`${BASE_URL}/fetchUserData`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -66,7 +68,7 @@ const ProfileSettings = () => {
     
     try {
       const token = await user.getIdToken();
-      const response = await fetch('http://localhost:4000/saveUserDetails', {
+      const response = await fetch(`${BASE_URL}/saveUserDetails`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -9,6 +9,8 @@ import { enqueueSnackbar } from 'notistack';
 import {toast} from 'react-hot-toast';
 import { ScaleLoader } from 'react-spinners';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+//Sab component mai ye function ke upar add karde
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -57,7 +59,7 @@ const Auth = () => {
         toast.dismiss(toastId);
         return;
       }
-      const response=await fetch('http://localhost:4000/register', {
+      const response=await fetch(`${BASE_URL}/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -89,7 +91,7 @@ const Auth = () => {
     if(!email) return enqueueSnackbar("Please enter your email", { preventDuplicate:true,variant: 'error' });
     setState('otp');
     try{
-      const response = await fetch('http://localhost:4000/SendOtp', {
+      const response = await fetch(`${BASE_URL}/SendOtp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -118,7 +120,7 @@ const Auth = () => {
     if(!otpBtnEnabled) return;
     
     try{
-      const response = await fetch('http://localhost:4000/MatchOtp', {
+      const response = await fetch(`${BASE_URL}/MatchOtp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -145,7 +147,7 @@ const Auth = () => {
     if(!password) return enqueueSnackbar("Password must be 6-digit long", { preventDuplicate:true,variant: 'error' });
     try{
       const user=await registerWithEmailAndPassword(email, password);
-      const response = await fetch('http://localhost:4000/register', {
+      const response = await fetch(`${BASE_URL}/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

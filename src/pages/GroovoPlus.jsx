@@ -4,6 +4,9 @@ import { FirebaseContext } from "../context/FirebaseContext";
 import Navbar from "../components/Navbar";
 import toast from "react-hot-toast";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const GroovoPlus = () => {
   const { user } = useContext(FirebaseContext);
   const navigate = useNavigate();
@@ -33,7 +36,7 @@ const GroovoPlus = () => {
 
       try {
         const token = await user.getIdToken();
-        const response = await fetch("http://localhost:4000/fetchUserData", {
+        const response = await fetch(`${BASE_URL}/fetchUserData`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -83,7 +86,7 @@ const GroovoPlus = () => {
       const token = await user.getIdToken();
 
       // 1️⃣ Create order using SAME endpoint as cart
-      const response = await fetch("http://localhost:4000/createOrder", {
+      const response = await fetch(`${BASE_URL}/createOrder`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -122,7 +125,7 @@ const GroovoPlus = () => {
 
         handler: async function (razorpayResponse) {
           try {
-            await fetch("http://localhost:4000/verifyPayment", {
+            await fetch(`${BASE_URL}/verifyPayment`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
@@ -135,7 +138,7 @@ const GroovoPlus = () => {
             });
 
             // Activate subscription
-            await fetch("http://localhost:4000/activateGroovoPlus", {
+            await fetch(`${BASE_URL}/activateGroovoPlus`, {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",

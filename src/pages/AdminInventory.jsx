@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { FiEdit, FiTrash2, FiPlus, FiSearch } from 'react-icons/fi';
 import { toast } from 'react-hot-toast';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const AdminInventory = () => {
     const [products, setProducts] = useState([]);
     const [filteredProducts, setFilteredProducts] = useState([]);
@@ -28,7 +30,7 @@ const AdminInventory = () => {
     const fetchProducts = async () => {
         try {
             setLoading(true);
-            const response = await fetch('http://localhost:4000/getAllProducts', {
+            const response = await fetch(`${BASE_URL}/getAllProducts`, { // ✅ replaced
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -167,7 +169,7 @@ const AdminInventory = () => {
             let response;
             if (currentProduct) {
                 // Update existing product
-                response = await fetch('http://localhost:4000/editProduct', {
+                response = await fetch(`${BASE_URL}/editProduct`, { // ✅ replaced
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -180,7 +182,7 @@ const AdminInventory = () => {
                 });
             } else {
                 // Add new product
-                response = await fetch('http://localhost:4000/addProduct', {
+                response = await fetch(`${BASE_URL}/addProduct`, { // ✅ replaced
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -207,7 +209,7 @@ const AdminInventory = () => {
     const deleteProduct = async (productId) => {
         if (window.confirm('Are you sure you want to delete this product?')) {
             try {
-                const response = await fetch('http://localhost:4000/deleteProduct', {
+                const response = await fetch(`${BASE_URL}/deleteProduct`, { // ✅ replaced
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

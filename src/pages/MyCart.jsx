@@ -4,6 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { toast } from "react-hot-toast";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const MyCart = () => {
   const { cart, weeklyCart, user, setcart, setweeklycart } =
     useContext(FirebaseContext);
@@ -36,7 +39,7 @@ const MyCart = () => {
 
       try {
         const token = await user.getIdToken();
-        const response = await fetch("http://localhost:4000/fetchUserData", {
+        const response = await fetch(`${BASE_URL}/fetchUserData`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -81,7 +84,7 @@ const MyCart = () => {
 
       try {
         const token = await user.getIdToken();
-        const response = await fetch("http://localhost:4000/weekly-schedule", {
+        const response = await fetch(`${BASE_URL}/weekly-schedule`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -147,7 +150,7 @@ const MyCart = () => {
         quantity: item.quantity,
       }));
 
-      const response = await fetch("http://localhost:4000/weekly-schedule", {
+      const response = await fetch(`${BASE_URL}/weekly-schedule`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -184,7 +187,7 @@ const MyCart = () => {
   async function handleSkipWeekly() {
     try {
       const token = await user.getIdToken();
-      const response = await fetch("http://localhost:4000/weekly/skip", {
+      const response = await fetch(`${BASE_URL}/weekly/skip`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -214,7 +217,7 @@ const MyCart = () => {
 
     try {
       const token = await user.getIdToken();
-      const response = await fetch("http://localhost:4000/weekly/remove", {
+      const response = await fetch(`${BASE_URL}/weekly/remove`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
@@ -249,7 +252,7 @@ const MyCart = () => {
       const token = await user.getIdToken();
 
       const response = await fetch(
-        "http://localhost:4000/weekly-schedule/time",
+        `${BASE_URL}/weekly-schedule/time`,
         {
           method: "PATCH",
           headers: {
@@ -291,7 +294,7 @@ const MyCart = () => {
 
       const [response] = await toast.promise(
         Promise.all([
-          fetch("http://localhost:4000/addtoCart", {
+          fetch(`${BASE_URL}/addtoCart`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -335,7 +338,7 @@ const MyCart = () => {
 
       const [response] = await toast.promise(
         Promise.all([
-          fetch("http://localhost:4000/deleteFromCart", {
+          fetch(`${BASE_URL}/deleteFromCart`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -379,7 +382,7 @@ const MyCart = () => {
 
       const [response] = await toast.promise(
         Promise.all([
-          fetch("http://localhost:4000/deleteFromCart", {
+          fetch(`${BASE_URL}/deleteFromCart`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",

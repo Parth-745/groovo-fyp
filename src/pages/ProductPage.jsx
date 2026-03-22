@@ -8,6 +8,8 @@ import { FaUser,FaCalendarAlt,FaStar, FaStarHalfAlt, FaRegStar, FaShoppingCart, 
 import { toast } from 'react-hot-toast';
 import ShowProducts from '../components/ShowProducts';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const ProductPage = () => {
   const { productId } = useParams();
   const navigate = useNavigate();
@@ -25,7 +27,7 @@ const ProductPage = () => {
 
   const fetchProduct = async () => {
     try {
-      const response = await fetch(`http://localhost:4000/getProductDetail/${productId}`);
+      const response = await fetch(`${BASE_URL}/getProductDetail/${productId}`);
       const data = await response.json();
       if (data.success) {
         setProduct(data.product);
@@ -55,7 +57,7 @@ const ProductPage = () => {
 
       try {
         const token = await user.getIdToken();
-        const response = await fetch("http://localhost:4000/fetchUserData", {
+        const response = await fetch(`${BASE_URL}/fetchUserData`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",
@@ -109,7 +111,7 @@ const ProductPage = () => {
       const token = await user.getIdToken();
       const [response] = await toast.promise(
         Promise.all([
-          fetch('http://localhost:4000/addtoCart', {
+          fetch(`${BASE_URL}/addtoCart`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -178,7 +180,7 @@ const ProductPage = () => {
 
       setIsSubmittingReview(true);
       const token = await user.getIdToken();
-      const response = await fetch('http://localhost:4000/AddReview', {
+      const response = await fetch(`${BASE_URL}/AddReview`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

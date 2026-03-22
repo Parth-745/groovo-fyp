@@ -13,6 +13,8 @@ import {
 
 export const FirebaseContext = createContext();
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 export default function FirebaseContextProvider({ children }) {
   const firebaseConfig = {
   apiKey: "AIzaSyB8Tyu30f3olWTRNo7uqRkecPkRM5s9RT0",
@@ -23,6 +25,7 @@ export default function FirebaseContextProvider({ children }) {
   appId: "1:799603390186:web:79f81c46b143adf95b8993",
   measurementId: "G-LR5KDC2C98"
 };
+
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
 
@@ -37,7 +40,7 @@ export default function FirebaseContextProvider({ children }) {
 
   async function fetchCategories() {
     try {
-      const response = await fetch('http://localhost:4000/getAllCategories', {
+      const response = await fetch(`${BASE_URL}/getAllCategories`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -63,7 +66,7 @@ export default function FirebaseContextProvider({ children }) {
 
     async function fetchProducts(){
     try{
-    const response = await fetch('http://localhost:4000/getAllProducts', {
+    const response = await fetch(`${BASE_URL}/getAllProducts`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -89,7 +92,7 @@ export default function FirebaseContextProvider({ children }) {
   try {
     const token = await user.getIdToken();
 
-    const response = await fetch('http://localhost:4000/getCartItems', {
+    const response = await fetch(`${BASE_URL}/getCartItems`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

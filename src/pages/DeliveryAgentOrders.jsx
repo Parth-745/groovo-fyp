@@ -5,6 +5,9 @@ import OTPVerificationModal from '../components/OTPVerificationModal';
 import toast from 'react-hot-toast';
 import { FiCheck, FiX, FiPackage } from 'react-icons/fi';
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const DeliveryAgentOrders = () => {
   const navigate = useNavigate();
   const [orders, setOrders] = useState([]);
@@ -30,7 +33,7 @@ const DeliveryAgentOrders = () => {
     try {
         console.log("Filter: ", filter);
       const token = localStorage.getItem('deliveryAgentToken');
-      const response = await fetch(`http://localhost:4000/getDeliveryAgentOrders?status=${filter}`, {
+      const response = await fetch(`${BASE_URL}/getDeliveryAgentOrders?status=${filter}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -58,7 +61,7 @@ const DeliveryAgentOrders = () => {
     setProcessingOrder(orderId);
     try {
       const token = localStorage.getItem('deliveryAgentToken');
-      const response = await fetch('http://localhost:4000/acceptDeliveryOrder', {
+      const response = await fetch(`${BASE_URL}/acceptDeliveryOrder`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -91,7 +94,7 @@ const DeliveryAgentOrders = () => {
     setProcessingOrder(orderId);
     try {
       const token = localStorage.getItem('deliveryAgentToken');
-      const response = await fetch('http://localhost:4000/rejectDeliveryOrder', {
+      const response = await fetch(`${BASE_URL}/rejectDeliveryOrder`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -124,7 +127,7 @@ const DeliveryAgentOrders = () => {
     setGeneratingOTP(true);
     try {
       const token = localStorage.getItem('deliveryAgentToken');
-      const response = await fetch('http://localhost:4000/generateDeliveryOTP', {
+      const response = await fetch(`${BASE_URL}/generateDeliveryOTP`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

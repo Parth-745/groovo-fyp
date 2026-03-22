@@ -10,6 +10,9 @@ import { RiBankFill } from "react-icons/ri";
 import { BsCashCoin } from "react-icons/bs";
 import { toast } from "react-hot-toast";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
+
 const loadRazorpay = () => {
   return new Promise((resolve) => {
     const script = document.createElement("script");
@@ -36,7 +39,7 @@ const PaymentPage = () => {
     const fetchAddress = async () => {
       try {
         const token = await user.getIdToken();
-        const response = await fetch("http://localhost:4000/getAddress", {
+        const response = await fetch(`${BASE_URL}/getAddress`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -65,7 +68,7 @@ const PaymentPage = () => {
     try {
       console.log("Saving address:", newAddress);
       const token = await user.getIdToken();
-      const response = await fetch("http://localhost:4000/saveAddress", {
+      const response = await fetch(`${BASE_URL}/saveAddress`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -98,7 +101,7 @@ const PaymentPage = () => {
       const token = await user.getIdToken();
 
       // 1️⃣ Create order first
-      const response = await fetch("http://localhost:4000/createOrder", {
+      const response = await fetch(`${BASE_URL}/createOrder`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -157,7 +160,7 @@ const PaymentPage = () => {
           try {
             // 4️⃣ VERIFY PAYMENT (backend)
             
-            await fetch("http://localhost:4000/verifyPayment", {
+            await fetch(`${BASE_URL}/verifyPayment`, {
               method: "POST",
               headers: { "Content-Type": "application/json"},
               body: JSON.stringify({

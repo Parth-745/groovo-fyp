@@ -13,6 +13,8 @@ import {
 } from "react-icons/fa";
 import { toast } from "react-hot-toast";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL; // ✅ added
+
 const OrderHistory = () => {
   const { user } = useContext(FirebaseContext);
   const [orders, setOrders] = useState([]);
@@ -25,7 +27,7 @@ const OrderHistory = () => {
   const fetchOrders = async () => {
       try {
         const token = await user.getIdToken();
-        const response = await fetch("http://localhost:4000/getMyOrders", {
+        const response = await fetch(`${BASE_URL}/getMyOrders`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -54,7 +56,7 @@ const OrderHistory = () => {
     const fetchWeeklySchedules = async () => {
   const token = await user.getIdToken();
 
-  const res = await fetch("http://localhost:4000/weekly-schedules", {
+  const res = await fetch(`${BASE_URL}/weekly-schedules`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -88,7 +90,7 @@ const OrderHistory = () => {
     try {
       const token = await user.getIdToken();
       console.log(reviewData);
-      const response = await fetch("http://localhost:4000/AddReview", {
+      const response = await fetch(`${BASE_URL}/AddReview`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
